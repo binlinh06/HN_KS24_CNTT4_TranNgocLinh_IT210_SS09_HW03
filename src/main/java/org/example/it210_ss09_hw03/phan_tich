@@ -1,0 +1,29 @@
+Nên dùng gì: Cookie hay Session?
+Chọn: Cookie
+Vì sao?
+Yêu cầu: nhớ giao diện 30 ngày, kể cả khi tắt trình duyệt
+Cookie:
+Lưu trực tiếp trên trình duyệt
+Có thể set maxAge = 30 ngày
+Session:
+Thường bị xoá khi đóng trình duyệt
+Phụ thuộc server -> không phù hợp lưu preference đơn giản
+ Theme (Light/Dark) = dữ liệu nhỏ, phía client -> dùng Cookie là đúng
+
+
+ Nguy cơ
+Hacker có thể inject:
+<script>console.log(document.cookie)</script>
+Nếu cookie chứa config:
+Có thể bị đọc
+Có thể bị sửa
+3. Cách phòng chống
+Bật cờ HttpOnly
+cookie.setHttpOnly(true);
+JS không thể truy cập qua document.cookie
+Bật Secure (nếu dùng HTTPS)
+cookie.setSecure(true);
+Chỉ gửi qua HTTPS
+Optional (nâng cao)
+ SameSite:
+ cookie.setAttribute("SameSite", "Strict");
